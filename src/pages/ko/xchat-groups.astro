@@ -228,11 +228,10 @@ const faqJsonLd = {
 </Layout>
 
 <script>
+  import { trackEvent } from '../../lib/analytics';
+
   function trackGroupEvent(eventName: string, slug: string, category: string) {
-    const w = window as Window & { gtag?: (...args: unknown[]) => void };
-    if (typeof w.gtag === 'function') {
-      w.gtag('event', eventName, { group_slug: slug, group_category: category, page_lang: 'ko' });
-    }
+    trackEvent(eventName, { group_slug: slug, group_category: category, page_lang: 'ko' });
   }
 
   document.querySelectorAll<HTMLButtonElement>('.copy-link-btn').forEach((btn) => {

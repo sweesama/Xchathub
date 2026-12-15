@@ -392,6 +392,8 @@ const pageJsonLd = {
 </Layout>
 
 <script>
+  import { trackEvent } from '../lib/analytics';
+
   /* ---- Submission form: POST /api/submit-group → Telegram ---- */
   const form = document.getElementById('submit-group-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('form-status') as HTMLElement | null;
@@ -433,12 +435,9 @@ const pageJsonLd = {
             'success',
             '✓ Thanks! Your submission was sent to our review queue. We typically respond within 24 hours via your X handle or email.',
           );
-          const w = window as Window & { gtag?: (...args: unknown[]) => void };
-          if (typeof w.gtag === 'function') {
-            w.gtag('event', 'group_submit_success', {
-              group_category: payload.category || 'unknown',
-            });
-          }
+          trackEvent('group_submit_success', {
+            group_category: payload.category || 'unknown',
+          });
           form.reset();
         } else {
           const msg = (data && data.error) || 'Submission failed. Please try again or message us on Telegram.';

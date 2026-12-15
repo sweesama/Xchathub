@@ -148,7 +148,7 @@ const faqJsonLd = {
                     <h3>{group.name}</h3>
                     <p class="group-meta text-muted">
                       {category ? (
-                        <a href={`/groups/${category.slug}/`}>{categoryLabel}</a>
+                        <a href={`/groups/${category.slug}`}>{categoryLabel}</a>
                       ) : (
                         <span>{categoryLabel}</span>
                       )}
@@ -162,7 +162,7 @@ const faqJsonLd = {
                       )}
                     </p>
                     <p class="group-desc text-secondary">{group.description}</p>
-                    <a href={group.inviteUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer nofollow">
+                    <a href={group.inviteUrl} class="btn btn-primary btn-sm join-link-btn" target="_blank" rel="noopener noreferrer nofollow" data-group-slug={group.slug} data-group-category={group.category}>
                       Unirse
                     </a>
                   </article>
@@ -233,6 +233,20 @@ const faqJsonLd = {
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
 </Layout>
+
+<script>
+  import { trackEvent } from '../../lib/analytics';
+
+  document.querySelectorAll<HTMLAnchorElement>('.join-link-btn').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('group_join_click', {
+        group_slug: link.dataset.groupSlug || '',
+        group_category: link.dataset.groupCategory || '',
+        page_lang: 'es',
+      });
+    });
+  });
+</script>
 
 <style>
   .hero {

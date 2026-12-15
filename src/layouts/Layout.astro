@@ -146,28 +146,7 @@ const orgSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   )}
 
-  <script is:inline type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-3J5D4C9DPK"></script>
-  <script is:inline type="text/partytown">
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(){window.dataLayer.push(arguments);};
-    gtag('js', new Date());
-
-    // Google Consent Mode v2：默认按 cookie banner 偏好决定 analytics_storage
-    // cookieConsent 由 CookieBanner.astro 设置（'accepted' / 'necessary' / undefined）
-    var initialConsent = (function () {
-      try { return localStorage.getItem('xchat-cookie-consent'); } catch (e) { return null; }
-    })();
-    var analyticsGranted = initialConsent === 'accepted';
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: analyticsGranted ? 'granted' : 'denied',
-      wait_for_update: 500,
-    });
-
-    gtag('config', 'G-3J5D4C9DPK', { anonymize_ip: true });
-  </script>
+  <!-- GA4 由底部模块脚本原生加载（已移除 Partytown，避免跨线程丢自定义事件） -->
 
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_ME" crossorigin="anonymous"></script> -->
 </head>
@@ -228,6 +207,10 @@ const orgSchema = {
   </style>
 
   <script>
+    import { initAnalytics } from '../lib/analytics';
+
+    initAnalytics();
+
     const btn = document.getElementById('back-to-top');
     if (btn) {
       const toggle = () => {

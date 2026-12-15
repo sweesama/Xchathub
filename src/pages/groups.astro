@@ -806,6 +806,8 @@ Please confirm by replying within 24h.
 </style>
 
 <script>
+  import { trackEvent } from '../lib/analytics';
+
   const tags = document.querySelectorAll<HTMLButtonElement>('.tags-row .tag');
   const cards = document.querySelectorAll<HTMLElement>('.group-card');
   const emptyState = document.getElementById('empty-state');
@@ -854,13 +856,10 @@ Please confirm by replying within 24h.
     updateVisibleGroups();
   }
   function trackGroupEvent(eventName: string, slug: string, category: string) {
-    const w = window as Window & { gtag?: (...args: unknown[]) => void };
-    if (typeof w.gtag === 'function') {
-      w.gtag('event', eventName, {
-        group_slug: slug,
-        group_category: category,
-      });
-    }
+    trackEvent(eventName, {
+      group_slug: slug,
+      group_category: category,
+    });
   }
 
   document.querySelectorAll<HTMLButtonElement>('.copy-link-btn').forEach((btn) => {

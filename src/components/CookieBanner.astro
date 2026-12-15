@@ -74,8 +74,10 @@
 </div>
 
 <script>
+  import { CONSENT_STORAGE_KEY, initAnalytics, updateAnalyticsConsent } from '../lib/analytics';
+
   (() => {
-    const STORAGE_KEY = 'xchat-cookie-consent';
+    const STORAGE_KEY = CONSENT_STORAGE_KEY;
     let actionsBound = false;
 
     function readConsent(): string | null {
@@ -94,18 +96,13 @@
       }
     }
 
-    function applyConsent(value: string) {
-      const w = window as Window & {
-        cookieConsent?: string;
-        gtag?: (...args: unknown[]) => void;
-      };
+    function applyConsent(value: string, sendUpdate = true) {
+      const w = window as Window & { cookieConsent?: string };
       w.cookieConsent = value;
-      const granted = value === 'accepted';
-      // Update GA4 Consent Mode v2 via Partytown-forwarded gtag()
-      if (typeof w.gtag === 'function') {
-        w.gtag('consent', 'update', {
-          analytics_storage: granted ? 'granted' : 'denied',
-        });
+      if (sendUpdate) {
+        updateAnalyticsConsent(value === 'accepted');
+      } else {
+        initAnalytics();
       }
       window.dispatchEvent(new CustomEvent('cookie-consent-updated', { detail: { consent: value } }));
     }
@@ -159,9 +156,10 @@
 
       const consent = readConsent();
       if (consent === 'accepted' || consent === 'necessary') {
-        applyConsent(consent);
+        applyConsent(consent, false);
         return;
       }
+      initAnalytics();
       showBanner();
       bindActions();
     }
