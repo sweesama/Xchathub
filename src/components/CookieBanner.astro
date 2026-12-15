@@ -73,91 +73,98 @@
   </div>
 </div>
 
-<script is:inline>
-  (function () {
-    var STORAGE_KEY = 'xchat-cookie-consent';
-    var GA_ID = 'G-3J5D4C9DPK';
+<script>
+  (() => {
+    const STORAGE_KEY = 'xchat-cookie-consent';
+    let actionsBound = false;
 
-    function readConsent() {
+    function readConsent(): string | null {
       try {
         return localStorage.getItem(STORAGE_KEY);
-      } catch (e) {
+      } catch {
         return null;
       }
     }
 
-    function writeConsent(value) {
+    function writeConsent(value: string) {
       try {
         localStorage.setItem(STORAGE_KEY, value);
-      } catch (e) {
-        // localStorage 不可用（隐私模式 / 禁用），banner 仍然显示但状态无法持久化
+      } catch {
+        // localStorage unavailable (private mode / disabled)
       }
     }
 
-    function applyConsent(value) {
-      window.cookieConsent = value;
-      // GA4 官方提供的禁用开关：在 init 之前设置可以阻止所有 hit 上报
-      if (value === 'necessary') {
-        window['ga-disable-' + GA_ID] = true;
-      } else {
-        delete window['ga-disable-' + GA_ID];
+    function applyConsent(value: string) {
+      const w = window as Window & {
+        cookieConsent?: string;
+        gtag?: (...args: unknown[]) => void;
+      };
+      w.cookieConsent = value;
+      const granted = value === 'accepted';
+      // Update GA4 Consent Mode v2 via Partytown-forwarded gtag()
+      if (typeof w.gtag === 'function') {
+        w.gtag('consent', 'update', {
+          analytics_storage: granted ? 'granted' : 'denied',
+        });
       }
-      // 触发自定义事件，让 AdSense / 其他第三方按需加载
       window.dispatchEvent(new CustomEvent('cookie-consent-updated', { detail: { consent: value } }));
     }
 
     function showBanner() {
-      var banner = document.getElementById('cookie-banner');
+      const banner = document.getElementById('cookie-banner');
       if (banner) banner.hidden = false;
     }
 
     function hideBanner() {
-      var banner = document.getElementById('cookie-banner');
+      const banner = document.getElementById('cookie-banner');
       if (banner) banner.hidden = true;
     }
 
     function bindActions() {
-      var buttons = document.querySelectorAll('[data-cookie-action]');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', function (e) {
-          var action = e.currentTarget.getAttribute('data-cookie-action');
+      if (actionsBound) return;
+      actionsBound = true;
+      const buttons = document.querySelectorAll<HTMLElement>('[data-cookie-action]');
+      buttons.forEach((button) => {
+        button.addEventListener('click', (e) => {
+          const action = (e.currentTarget as HTMLElement).getAttribute('data-cookie-action');
           if (action === 'accept') {
             writeConsent('accepted');
             applyConsent('accepted');
           } else if (action === 'necessary' || action === 'dismiss') {
-            // 关闭按钮和 Only necessary 等价：拒绝可选项，仅保留必要 cookie
             writeConsent('necessary');
             applyConsent('necessary');
           }
           hideBanner();
         });
-      }
+      });
     }
 
+    function openPreferences() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      showBanner();
+      bindActions();
+    }
+
+    (window as Window & { openCookiePreferences?: () => void }).openCookiePreferences = openPreferences;
+
     function init() {
-      var consent = readConsent();
+      document.addEventListener('click', (e) => {
+        const target = e.target as Element | null;
+        if (target?.closest('[data-cookie-preferences]')) {
+          openPreferences();
+        }
+      });
+
+      const consent = readConsent();
       if (consent === 'accepted' || consent === 'necessary') {
-        // 已记录过偏好：应用状态 + 不显示 banner
         applyConsent(consent);
         return;
       }
-      // 首次访问：显示 banner
-      applyConsent('necessary'); // 默认按"仅必要"处理直到用户表态
       showBanner();
       bindActions();
     }
-
-    // 提供给 footer "Cookie preferences" 链接的全局入口
-    window.openCookiePreferences = function () {
-      writeConsent(''); // 清空偏好
-      // 移除已记录的 key，下次 init 会重新显示
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
-      showBanner();
-      bindActions();
-      // 注意：这里不调用 applyConsent，因为 banner 关闭后 init 会重新跑
-    };
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', init);

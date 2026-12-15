@@ -37,6 +37,7 @@ const SITE = 'https://xchat.directory';
 const corePages = [
   // ---- 新顶级页面（2026 重新定位的核心） ----
   { path: '/best-encrypted-messaging-apps/', priority: 1.0, changefreq: 'monthly' as const },
+  { path: '/reviews/', priority: 0.9, changefreq: 'monthly' as const },
 
   // ---- 旧 XChat 资产（保留） ----
   { path: '/', priority: 1.0, changefreq: 'daily' as const },

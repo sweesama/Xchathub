@@ -44,7 +44,16 @@ XChat Hub (xchat.directory) is an independent, fan-operated information site. We
 - [FAQ](https://xchat.directory/faq/): Most-asked questions — pricing, age requirements, multi-device, encryption details, Android timeline.
 - [Launch Countdown / Recap](https://xchat.directory/launch-countdown/): Original launch-day live page; now serves as a historical record of the rollout.
 - [vs WhatsApp](https://xchat.directory/vs/whatsapp/), [vs Signal](https://xchat.directory/vs/signal/), [vs Telegram](https://xchat.directory/vs/telegram/): Side-by-side comparisons of features, encryption, group limits, and target audiences.
-- [Privacy Policy](https://xchat.directory/privacy/): GDPR-aligned policy describing data handling and third-party integrations.
+- [XChat Group Chat Safety](https://xchat.directory/xchat-group-chat-safety): Practical checklist for spotting fake invite links, phishing, and scam groups.
+- [Privacy Policy](https://xchat.directory/privacy): GDPR-aligned policy describing data handling and third-party integrations.
+
+## Encrypted Messaging Reviews & Comparisons
+
+- [Best Encrypted Messaging Apps (2026 Ranked)](https://xchat.directory/best-encrypted-messaging-apps): Top 10 encrypted messengers compared on default E2EE, metadata, audits, and ownership.
+- [All App Reviews](https://xchat.directory/reviews): Index of all 10 independent messenger reviews and comparisons.
+- [Source-Backed Encryption Comparison Table](https://xchat.directory/messaging-app-encryption-comparison): Reference matrix comparing E2EE, metadata, open-source status, and signup requirements with primary sources.
+- Individual reviews: [Signal](https://xchat.directory/reviews/signal), [Threema](https://xchat.directory/reviews/threema), [Wire](https://xchat.directory/reviews/wire), [Session](https://xchat.directory/reviews/session), [SimpleX](https://xchat.directory/reviews/simplex), [Briar](https://xchat.directory/reviews/briar), [Element](https://xchat.directory/reviews/element), [WhatsApp](https://xchat.directory/reviews/whatsapp), [Telegram](https://xchat.directory/reviews/telegram), [XChat](https://xchat.directory/reviews/xchat).
+- Head-to-head comparisons: [Signal vs Threema](https://xchat.directory/compare/signal-vs-threema), [Signal vs Telegram](https://xchat.directory/compare/signal-vs-telegram), [WhatsApp vs Signal](https://xchat.directory/compare/whatsapp-vs-signal), [Signal vs WhatsApp Security](https://xchat.directory/compare/signal-vs-whatsapp-security), [Signal vs Telegram Security](https://xchat.directory/compare/signal-vs-telegram-security), [iMessage vs Signal](https://xchat.directory/compare/imessage-vs-signal), [Signal vs WhatsApp vs Telegram](https://xchat.directory/compare/signal-vs-whatsapp-vs-telegram), [Wire vs Signal vs Threema](https://xchat.directory/compare/wire-vs-signal-vs-threema).
 
 ## Community Channels
 

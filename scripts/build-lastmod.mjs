@@ -30,12 +30,15 @@ const pathToFile = {};
 const coreMap = {
   '/': 'src/pages/index.astro',
   '/best-encrypted-messaging-apps/': 'src/pages/best-encrypted-messaging-apps.astro',
+  '/reviews/': 'src/pages/reviews/index.astro',
   '/groups/': 'src/pages/groups.astro',
   '/faq/': 'src/pages/faq.astro',
   '/launch-countdown/': 'src/pages/launch-countdown.astro',
   '/communities-shutdown/': 'src/pages/communities-shutdown.astro',
   '/how-to-create-group-link/': 'src/pages/how-to-create-group-link.astro',
   '/how-to-join-xchat-group/': 'src/pages/how-to-join-xchat-group.astro',
+  '/xchat-group-chat-safety/': 'src/pages/xchat-group-chat-safety.astro',
+  '/messaging-app-encryption-comparison/': 'src/pages/messaging-app-encryption-comparison.astro',
   '/what-is-xchat/': 'src/pages/what-is-xchat.astro',
   '/web/': 'src/pages/web.astro',
   '/android/': 'src/pages/android.astro',
@@ -56,7 +59,7 @@ Object.assign(pathToFile, coreMap);
 
 // Reviews
 const reviewDir = resolve(ROOT, 'src/pages/reviews');
-for (const f of readdirSync(reviewDir).filter((n) => n.endsWith('.astro'))) {
+for (const f of readdirSync(reviewDir).filter((n) => n.endsWith('.astro') && n !== 'index.astro')) {
   const slug = basename(f, '.astro');
   pathToFile[`/reviews/${slug}/`] = `src/pages/reviews/${f}`;
 }

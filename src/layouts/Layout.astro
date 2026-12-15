@@ -8,7 +8,7 @@ import { XCHAT_LAUNCH_DISPLAY } from '../data/xchat';
 interface Props {
   title: string;
   description: string;
-  jsonLd?: Record<string, any>;
+  jsonLd?: Record<string, any> | Record<string, any>[];
   canonicalPath?: string;
   breadcrumbs?: { name: string; url: string }[];
   /** 主动指定本页 OG 卡路径（以 / 开头，不带域名），默认 /og-image.png */
@@ -165,20 +165,8 @@ const orgSchema = {
       analytics_storage: analyticsGranted ? 'granted' : 'denied',
       wait_for_update: 500,
     });
-    if (!analyticsGranted) {
-      // GA4 官方提供的硬开关：未同意时阻断所有 hit
-      window['ga-disable-G-3J5D4C9DPK'] = true;
-    }
 
     gtag('config', 'G-3J5D4C9DPK', { anonymize_ip: true });
-
-    // 监听 banner 事件，用户后续改变偏好时同步更新 consent 状态
-    window.addEventListener('cookie-consent-updated', function (e) {
-      var granted = e.detail && e.detail.consent === 'accepted';
-      gtag('consent', 'update', {
-        analytics_storage: granted ? 'granted' : 'denied',
-      });
-    });
   </script>
 
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_ME" crossorigin="anonymous"></script> -->

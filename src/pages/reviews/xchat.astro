@@ -57,11 +57,16 @@ const jsonLd = {
         price: '0',
         priceCurrency: 'USD',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: app.editorScore.toFixed(1),
-        bestRating: '10',
-        ratingCount: '12000',
+      review: {
+        '@type': 'Review',
+        author: { '@type': 'Organization', name: 'xchat.directory', url: 'https://xchat.directory' },
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: app.editorScore.toFixed(1),
+          bestRating: '10',
+          worstRating: '1',
+        },
+        datePublished: reviewDate,
       },
       url: app.website,
       sameAs: app.sources.map((s) => s.url),
@@ -170,7 +175,7 @@ const jsonLd = {
 
 const breadcrumbs = [
   { name: 'Home', url: 'https://xchat.directory/' },
-  { name: 'Reviews', url: 'https://xchat.directory/reviews/' },
+  { name: 'Reviews', url: 'https://xchat.directory/reviews' },
   { name: 'XChat', url: 'https://xchat.directory/reviews/xchat/' },
 ];
 ---
@@ -189,7 +194,7 @@ const breadcrumbs = [
       <div class="container">
         <nav class="breadcrumb text-muted" aria-label="Breadcrumb">
           <a href="/">Home</a> <span class="crumb-sep">/</span>
-          <a href="/reviews/signal/">Reviews</a> <span class="crumb-sep">/</span>
+          <a href="/reviews">Reviews</a> <span class="crumb-sep">/</span>
           <span>XChat</span>
         </nav>
 

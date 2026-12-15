@@ -54,11 +54,16 @@ const jsonLd = {
         price: (app.priceAmount ?? 4.49).toFixed(2),
         priceCurrency: 'USD',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: app.editorScore.toFixed(1),
-        bestRating: '10',
-        ratingCount: '18000',
+      review: {
+        '@type': 'Review',
+        author: { '@type': 'Organization', name: 'xchat.directory', url: 'https://xchat.directory' },
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: app.editorScore.toFixed(1),
+          bestRating: '10',
+          worstRating: '1',
+        },
+        datePublished: reviewDate,
       },
       url: app.website,
       sameAs: app.sources.map((s) => s.url),
@@ -175,7 +180,7 @@ const jsonLd = {
 
 const breadcrumbs = [
   { name: 'Home', url: 'https://xchat.directory/' },
-  { name: 'Reviews', url: 'https://xchat.directory/reviews/' },
+  { name: 'Reviews', url: 'https://xchat.directory/reviews' },
   { name: 'Threema', url: 'https://xchat.directory/reviews/threema/' },
 ];
 ---
@@ -194,7 +199,7 @@ const breadcrumbs = [
       <div class="container">
         <nav class="breadcrumb text-muted" aria-label="Breadcrumb">
           <a href="/">Home</a> <span class="crumb-sep">/</span>
-          <a href="/reviews/signal/">Reviews</a> <span class="crumb-sep">/</span>
+          <a href="/reviews">Reviews</a> <span class="crumb-sep">/</span>
           <span>Threema</span>
         </nav>
 
@@ -425,7 +430,7 @@ const breadcrumbs = [
         <!-- ============== APP CTA (affiliate) ============== -->
         <AppCTA
           app={app}
-          blurb="Threema costs a one-time fee of around $4.49 on iOS and Android. Direct links to the official stores — we earn a small affiliate commission if you buy via these links, at no extra cost to you."
+          blurb="Threema costs a one-time fee of around $4.49 on iOS and Android — direct links to the official stores."
         />
 
         <!-- ============== FAQ ============== -->

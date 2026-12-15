@@ -33,7 +33,7 @@ const publisherId = '<ADSENSE_PUBLISHER_ID>';
 const slotId = '<ADSENSE_SLOT_ID>';
 ---
 
-{enabled ? (
+{enabled && (
   <aside class="ad-slot" data-ad-slot={slot} aria-label="Advertisement">
     <ins
       class="adsbygoogle"
@@ -46,11 +46,6 @@ const slotId = '<ADSENSE_SLOT_ID>';
     <script is:inline>
       (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
-  </aside>
-) : (
-  <aside class="ad-slot ad-placeholder" data-ad-slot={slot} aria-label="Ad placeholder">
-    <span class="ad-placeholder-label">{label}</span>
-    <span class="ad-placeholder-hint">Advertisement — AdSense slot "{slot}"</span>
   </aside>
 )}
 

@@ -32,7 +32,7 @@ const hasAndroid = !!app.playStorePackage;
 const hasStoreLinks = hasIos || hasAndroid;
 const isXchat = app.slug === 'xchat';
 const fallbackBlurb = hasStoreLinks
-  ? `Direct download links to ${app.name} on the official app stores — affiliate links, but we don't change the price.`
+  ? `Direct download links to ${app.name} on the official app stores.`
   : `Open ${app.name} from the official site.`;
 ---
 
@@ -53,7 +53,7 @@ const fallbackBlurb = hasStoreLinks
       </a>
     )}
     {hasIos && (
-      <a href={iosScheme(app.appStoreId!)} class="btn btn-primary btn-sm" target="_blank" rel="nofollow noopener noreferrer sponsored">
+      <a href={iosScheme(app.appStoreId!)} class="btn btn-primary btn-sm" target="_blank" rel="nofollow noopener noreferrer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.564 12.93c-.024-2.392 1.96-3.55 2.05-3.608-1.117-1.633-2.857-1.857-3.476-1.882-1.476-.149-2.882.868-3.633.868-.756 0-1.91-.847-3.146-.823-1.617.023-3.108.94-3.937 2.386-1.678 2.91-.428 7.205 1.205 9.555.798 1.146 1.751 2.435 3.001 2.39 1.205-.048 1.658-.78 3.11-.78 1.45 0 1.86.78 3.133.756 1.295-.024 2.111-1.165 2.913-2.314.916-1.327 1.295-2.615 1.318-2.682-.029-.013-2.524-.97-2.55-3.846zM15.354 5.31c.668-.812 1.118-1.94.996-3.064-.962.04-2.13.642-2.82 1.451-.619.717-1.16 1.866-1.014 2.967 1.075.083 2.171-.547 2.838-1.354z"/>
         </svg>
@@ -61,7 +61,7 @@ const fallbackBlurb = hasStoreLinks
       </a>
     )}
     {hasAndroid && (
-      <a href={androidScheme(app.playStorePackage!)} class="btn btn-secondary btn-sm" target="_blank" rel="nofollow noopener noreferrer sponsored">
+      <a href={androidScheme(app.playStorePackage!)} class="btn btn-secondary btn-sm" target="_blank" rel="nofollow noopener noreferrer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199 2.807 1.626a1 1 0 0 1 0 1.732l-2.808 1.626L15.397 12l2.302-2.492zM5.864 2.658 16.802 8.99l-2.303 2.303-8.635-8.635z"/>
         </svg>
@@ -74,7 +74,7 @@ const fallbackBlurb = hasStoreLinks
   </div>
   {hasStoreLinks && (
     <p class="cta-foot text-muted">
-      We may earn a commission if you download via these links. We never recommend apps in exchange for revenue.
+      Official links go straight to each vendor's store listing or website. We do not accept payment for review scores.
     </p>
   )}
 </aside>

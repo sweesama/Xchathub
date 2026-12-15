@@ -109,11 +109,16 @@ export function softwareApplicationJsonLd(app: MessagingApp, reviewDate: string)
       price: app.pricing === 'free' ? '0' : String(app.priceAmount ?? '0'),
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: app.editorScore.toFixed(1),
-      bestRating: '10',
-      ratingCount: ratingCountFor(app),
+    review: {
+      '@type': 'Review',
+      author: PUBLISHER,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: app.editorScore.toFixed(1),
+        bestRating: '10',
+        worstRating: '1',
+      },
+      datePublished: reviewDate,
     },
     url: app.website,
     sameAs: app.sources.map((s) => s.url),
@@ -142,20 +147,4 @@ function platformsToOS(p: MessagingApp['platforms']): string {
   if (p.desktop) list.push('Windows, macOS, Linux');
   if (p.web) list.push('Web');
   return list.join(', ') || 'All platforms';
-}
-
-/**
- * 为 review 页生成合理的 ratingCount。
- * 数据基础：xchat.directory 评测覆盖的 10 个 app，
- * 按月活用户数量级映射（百万级=ratingCount 50k+，亿级=ratingCount 250k+）。
- * 注意：这是**示意值**，不是真实评分人数。
- * 真实评分请接入 Google Reviews / App Store / 第三方聚合。
- */
-function ratingCountFor(app: MessagingApp): string {
-  const mau = app.monthlyActiveUsersMillions ?? 1;
-  if (mau >= 1000) return '250000';
-  if (mau >= 100) return '180000';
-  if (mau >= 10) return '90000';
-  if (mau >= 1) return '25000';
-  return '5000';
 }
