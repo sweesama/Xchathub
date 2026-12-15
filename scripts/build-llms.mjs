@@ -30,6 +30,7 @@ XChat Hub (xchat.directory) is an independent, fan-operated information site. We
 
 - [Home](https://xchat.directory/): XChat groups and guides, with encrypted-messenger comparisons further down the page.
 - [X Group Links & Groups Directory](https://xchat.directory/groups): Public X group links (\`x.com/i/chat/group_join/\`) and XChat group chats. Cards say "Verified on" only when someone opened the invite in XChat. Newer cards say "Source checked" and are not verified. Browsable by category (Crypto, Tech, AI, News, Sports, Gaming, Business, Entertainment, Education, Local). Empty categories ask visitors to submit a group.
+- [Public Groups JSON Feed](https://xchat.directory/groups.json): Machine-readable, CORS-enabled JSON export of the public group directory, categories, verification labels, and listing rules.
 - [Grupos de XChat (español)](https://xchat.directory/es/grupos-xchat): Spanish page for grupos de XChat. It lists only groups already stored in the directory data.
 - [Grupos XChat (português)](https://xchat.directory/pt/grupos-xchat): Brazilian Portuguese page for the query "grupos xchat". Same listings as the English directory. New groups are labeled source-checked, not verified.
 - [XChat 群组指南](https://xchat.directory/zh/xchat-groups): Chinese guide to finding, joining, and creating XChat groups.
