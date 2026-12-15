@@ -54,6 +54,9 @@ const coreMap = {
   '/zh/xchat-groups/': 'src/pages/zh/xchat-groups.astro',
   '/es/grupos-xchat/': 'src/pages/es/grupos-xchat.astro',
   '/pt/grupos-xchat/': 'src/pages/pt/grupos-xchat.astro',
+  '/vi/nhom-chat-x/': 'src/pages/vi/nhom-chat-x.astro',
+  '/id/grup-xchat/': 'src/pages/id/grup-xchat.astro',
+  '/ko/xchat-groups/': 'src/pages/ko/xchat-groups.astro',
 };
 Object.assign(pathToFile, coreMap);
 

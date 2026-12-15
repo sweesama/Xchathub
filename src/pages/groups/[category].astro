@@ -76,8 +76,8 @@ const collectionJsonLd = categoryIsEmpty
   ogImageAlt={`${meta.label} XChat groups — public invite links curated at xchat.directory`}
   breadcrumbs={[
     { name: 'Home', url: 'https://xchat.directory/' },
-    { name: 'Groups', url: 'https://xchat.directory/groups/' },
-    { name: meta.label, url: `https://xchat.directory/groups/${meta.slug}/` },
+    { name: 'Groups', url: 'https://xchat.directory/groups' },
+    { name: meta.label, url: `https://xchat.directory/groups/${meta.slug}` },
   ]}
 >
   <!-- ==================== HERO ==================== -->
@@ -122,14 +122,27 @@ const collectionJsonLd = categoryIsEmpty
                     {group.members > 0 && <span>{group.members.toLocaleString()} members</span>}
                     <time datetime={group.verifiedAt}>{formatGroupCheckLabel(group)}</time>
                   </div>
-                  <a
-                    href={group.inviteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    class="btn btn-primary btn-sm"
-                  >
-                    Open in XChat →
-                  </a>
+                  <div class="card-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm copy-link-btn"
+                      data-copy-url={group.inviteUrl}
+                      data-group-slug={group.slug}
+                      data-group-category={group.category}
+                    >
+                      Copy link
+                    </button>
+                    <a
+                      href={group.inviteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      class="btn btn-primary btn-sm join-link-btn"
+                      data-group-slug={group.slug}
+                      data-group-category={group.category}
+                    >
+                      Open in XChat →
+                    </a>
+                  </div>
                   <a
                     class="owner-removal"
                     href={`mailto:hello@xchat.directory?subject=${encodeURIComponent(`Remove group: ${group.name}`)}&body=${encodeURIComponent(`I am the owner of "${group.name}" (slug: ${group.slug}) and I want it removed from xchat.directory.
@@ -198,7 +211,7 @@ Please confirm by replying within 24h.
       <h2 class="section-title">Other XChat Group Categories</h2>
       <div class="related-grid">
         {relatedCategories.map((rc) => (
-          <a href={`/groups/${rc.slug}/`} class="related-card">
+          <a href={`/groups/${rc.slug}`} class="related-card">
             <span class="related-icon" aria-hidden="true"><CategoryIcon slug={rc.slug} size={22} /></span>
             <h3>{rc.label}</h3>
             <p class="text-secondary">{rc.intro.split('.')[0]}.</p>
@@ -520,4 +533,49 @@ Please confirm by replying within 24h.
     text-align: center;
     margin-top: 2rem;
   }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .copy-link-btn.copied {
+    border-color: rgba(34, 197, 94, 0.5);
+    color: #4ade80;
+  }
 </style>
+
+<script>
+  function trackCategoryGroupEvent(eventName: string, slug: string, category: string) {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', eventName, { group_slug: slug, group_category: category });
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-link-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.copyUrl || '';
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        const original = btn.textContent || 'Copy link';
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        trackCategoryGroupEvent('group_copy_link', btn.dataset.groupSlug || '', btn.dataset.groupCategory || '');
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      } catch {
+        window.prompt('Copy X group link:', url);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('.join-link-btn').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackCategoryGroupEvent('group_join_click', link.dataset.groupSlug || '', link.dataset.groupCategory || '');
+    });
+  });
+</script>

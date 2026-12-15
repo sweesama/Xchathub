@@ -116,8 +116,8 @@ const pageJsonLd = {
 ---
 
 <Layout
-  title="XChat Groups & Guides — Public Links and How to Join"
-  description="Find public XChat group links and the guides for joining, creating, and using group chat safely. Encrypted messenger comparisons are further down the page."
+  title="X Group Links & XChat Guides — Public Links & How to Join"
+  description="Find active X group links (x.com/i/chat/group_join/) and public XChat guides for joining, creating links, and staying safe. Messenger comparisons below."
   jsonLd={pageJsonLd}
   canonicalPath="/"
   ogImage="/og-groups.png"
@@ -140,7 +140,7 @@ const pageJsonLd = {
       </div>
 
       <h1 class="hero-title">
-        <span class="text-gradient">XChat Groups &amp; Guides</span>
+        <span class="text-gradient">X Group Links &amp; XChat Guides</span>
       </h1>
       <p class="hero-subtitle text-secondary prose-body">
         XChat has no built-in group search. Browse public groups we have checked by hand,
@@ -150,7 +150,7 @@ const pageJsonLd = {
 
       <div class="cta-buttons hero-cta">
         <a href="/groups" class="btn btn-primary btn-lg">
-          Browse XChat Groups →
+          Browse X Group Links →
         </a>
         <a href="/how-to-join-xchat-group" class="btn btn-secondary btn-lg">
           How to Join a Group
@@ -181,7 +181,7 @@ const pageJsonLd = {
     <div class="container">
       <div class="section-header">
         <h2>Groups, then the guides</h2>
-        <p class="text-secondary">Start with the directory. The short guides cover joining, creating a link, and what to watch for in a group chat. <a href="/zh/xchat-groups" hreflang="zh-CN" lang="zh-CN">中文指南</a> covers the same questions in Chinese, <a href="/es/grupos-xchat" hreflang="es" lang="es">grupos de XChat</a> does the same in Spanish, and <a href="/pt/grupos-xchat" hreflang="pt-BR" lang="pt-BR">grupos xchat</a> does it in Brazilian Portuguese.</p>
+        <p class="text-secondary">Start with the directory. The short guides cover joining, creating a link, and what to watch for in a group chat. Language guides: <a href="/zh/xchat-groups" hreflang="zh-CN" lang="zh-CN">中文</a>, <a href="/es/grupos-xchat" hreflang="es" lang="es">Español</a>, <a href="/pt/grupos-xchat" hreflang="pt-BR" lang="pt-BR">Português</a>, <a href="/vi/nhom-chat-x" hreflang="vi" lang="vi">Tiếng Việt</a>, <a href="/id/grup-xchat" hreflang="id" lang="id">Indonesia</a>, and <a href="/ko/xchat-groups" hreflang="ko" lang="ko">한국어</a>.</p>
       </div>
       <div class="compare-grid">
         <a href="/groups" class="compare-card compare-card-xchat">
@@ -232,6 +232,24 @@ const pageJsonLd = {
           <p class="text-secondary">Grupos xchat com links públicos, em português do Brasil.</p>
           <span class="card-arrow">→</span>
         </a>
+        <a href="/vi/nhom-chat-x" class="compare-card" hreflang="vi" lang="vi">
+          <div class="compare-vs">Tiếng Việt</div>
+          <h3>Nhóm Chat X</h3>
+          <p class="text-secondary">Link nhóm chat X công khai và hướng dẫn tham gia bằng tiếng Việt.</p>
+          <span class="card-arrow">→</span>
+        </a>
+        <a href="/id/grup-xchat" class="compare-card" hreflang="id" lang="id">
+          <div class="compare-vs">Indonesia</div>
+          <h3>Grup X &amp; XChat</h3>
+          <p class="text-secondary">Daftar link grup X publik dan cara bergabung dalam Bahasa Indonesia.</p>
+          <span class="card-arrow">→</span>
+        </a>
+        <a href="/ko/xchat-groups" class="compare-card" hreflang="ko" lang="ko">
+          <div class="compare-vs">한국어</div>
+          <h3>X 그룹 채팅 링크</h3>
+          <p class="text-secondary">X 커뮤니티 종료 이후 공개 XChat 그룹 참여 방법(한국어).</p>
+          <span class="card-arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -246,7 +264,7 @@ const pageJsonLd = {
 
       <div class="top-list">
         {topFive.map((app, i) => (
-          <a href={`/reviews/${app.slug}/`} class="top-row">
+          <a href={`/reviews/${app.slug}`} class="top-row">
             <span class="top-num">{i + 1}</span>
             <AppIcon app={app} class="top-monogram" />
             <div class="top-meta">
@@ -281,7 +299,7 @@ const pageJsonLd = {
       </div>
 
       <div class="compare-grid">
-        <a href="/compare/signal-vs-threema/" class="compare-card">
+        <a href="/compare/signal-vs-threema" class="compare-card">
           <div class="compare-vs">
             <AppIcon app={ranked.find((a) => a.slug === 'signal')!} class="vs-monogram" />
             <span class="vs-text">vs</span>
@@ -292,7 +310,7 @@ const pageJsonLd = {
           <span class="card-arrow">→</span>
         </a>
 
-        <a href="/reviews/signal/" class="compare-card">
+        <a href="/reviews/signal" class="compare-card">
           <div class="compare-vs">
             <AppIcon app={ranked.find((a) => a.slug === 'signal')!} class="vs-monogram" />
             <span class="vs-text">Review</span>
@@ -302,7 +320,7 @@ const pageJsonLd = {
           <span class="card-arrow">→</span>
         </a>
 
-        <a href="/reviews/xchat/" class="compare-card compare-card-xchat">
+        <a href="/reviews/xchat" class="compare-card compare-card-xchat">
           <div class="compare-vs">
             <AppIcon app={ranked.find((a) => a.slug === 'xchat')!} class="vs-monogram" />
             <span class="vs-text">Review</span>

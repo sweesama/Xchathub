@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { XCHAT_LAUNCH_DATE, XCHAT_LAUNCH_DISPLAY } from '../data/xchat';
+import { XCHAT_CHAT_URL, XCHAT_GROUP_LIMIT, XCHAT_LAUNCH_DATE, XCHAT_LAUNCH_DISPLAY } from '../data/xchat';
 import {
   DIRECTORY_LAST_UPDATED,
   GROUP_CATEGORIES,
   GROUP_DIRECTORY_ALTERNATES,
   GROUP_LISTING_RULES,
   SORTED_GROUP_DIRECTORY,
+  countGroupsInCategory,
   formatGroupCheckLabel,
   getGroupListingBadge,
   getGroupListingTier,
@@ -16,47 +17,98 @@ import CategoryIcon from '../components/CategoryIcon.astro';
 
 const groups = SORTED_GROUP_DIRECTORY;
 
+const filterCategories = GROUP_CATEGORIES.filter(
+  (cat) => cat === 'All' || countGroupsInCategory(cat) > 0,
+);
+
+const faqs = [
+  {
+    q: 'What does a real X group link look like?',
+    a: 'Every genuine X (XChat) public group invite link starts with <code>https://x.com/i/chat/group_join/</code>. Shortened URLs, third-party "verification" portals, or look-alike domains are not real X group links.',
+  },
+  {
+    q: 'How do I join an X group from a link?',
+    a: `Tap any <strong>Join</strong> button above or click <strong>Copy link</strong> and open it inside the X app or <a href="${XCHAT_CHAT_URL}" target="_blank" rel="noopener noreferrer">chat.x.com</a>. You will see the group preview and tap <strong>Request to Join</strong>. See the <a href="/how-to-join-xchat-group">full join guide</a> if a link opens the wrong screen.`,
+  },
+  {
+    q: 'Why does X not have a built-in group search?',
+    a: 'X group chats are unlisted by default — only people with the invite link can find and request to join them. This directory collects public X group links that owners shared publicly or submitted by hand.',
+  },
+  {
+    q: 'How many members can an X group chat hold?',
+    a: `X launched joinable group links at ${XCHAT_GROUP_LIMIT} members and announced plans to expand to 500–1,000. If a group is full or your request stays pending for more than 48 hours, try another group in the same topic.`,
+  },
+  {
+    q: 'How do I add my X group link to this directory?',
+    a: 'Turn on your group invite link using our <a href="/how-to-create-group-link">6-step guide</a>, then submit it for free on <a href="/list-your-group">List Your Group</a>. We review submissions manually and exclude NSFW or follow-for-follow chats.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a.replace(/<[^>]+>/g, ''),
+    },
+  })),
+};
+
 const groupsJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'XChat Groups Directory',
-  description: 'Public XChat group invite links checked by hand, each with the date it was last verified.',
+  name: 'X Group Links & Public XChat Groups Directory',
+  description: 'Public X group links (x.com/i/chat/group_join/) and XChat group chats checked by hand, each with the date it was last reviewed.',
   url: 'https://xchat.directory/groups',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: groups.length,
+    itemListElement: groups.map((group, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: group.name,
+      description: group.description,
+      url: group.inviteUrl,
+    })),
+  },
 };
 ---
 
 <Layout
-  title="XChat Groups — Find & Join X Chat Group Links"
-  description={`Find and join XChat group chats on X: a community-powered directory of XChat group links by topic. Submit your own X chat group in under a minute.`}
-  jsonLd={groupsJsonLd}
+  title="X Group Links — Find & Join Public XChat Groups"
+  description="Find active X group links (x.com/i/chat/group_join/) and public XChat groups to join by topic. Every invite is checked by hand. Submit your X group link free."
+  jsonLd={[groupsJsonLd, faqJsonLd]}
   canonicalPath="/groups"
   alternates={[...GROUP_DIRECTORY_ALTERNATES]}
   ogImage="/og-groups.png"
-  ogImageAlt="Find and join public XChat groups — directory by xchat.directory"
+  ogImageAlt="Find and join public X group links and XChat groups — xchat.directory"
   breadcrumbs={[
     { name: 'Home', url: 'https://xchat.directory/' },
-    { name: 'Groups Directory', url: 'https://xchat.directory/groups/' },
+    { name: 'X Group Links Directory', url: 'https://xchat.directory/groups' },
   ]}
 >
   <section class="section groups-hero" id="search">
     <div class="container">
       <h1 class="groups-title">
-        Discover Top
-        <span class="text-gradient">XChat Groups &amp; Communities</span>
+        X Group Links &amp;
+        <span class="text-gradient">Public XChat Groups</span>
       </h1>
       <p class="groups-subtitle text-secondary prose-body">
-        XChat launched on <strong><time datetime={XCHAT_LAUNCH_DATE}>{XCHAT_LAUNCH_DISPLAY}</time></strong> with <strong>joinable group links</strong> — but no built-in group search. This directory fills that gap: discover and share public XChat groups before anyone else. <a href="https://t.me/xchathubdirectory" target="_blank" rel="noopener noreferrer">Get new groups via Telegram</a>.
+        Looking for <strong>X group links to join</strong>? X has no built-in group search. Browse hand-checked public invite links (<code>x.com/i/chat/group_join/</code>) that open directly in the X app or <a href="/web">chat.x.com</a>. <a href="https://t.me/xchathubdirectory" target="_blank" rel="noopener noreferrer">Get new links via Telegram</a>.
       </p>
       <p class="groups-subtitle text-secondary prose-body">
-        New to XChat group chats? See <a href="/how-to-join-xchat-group">how to join a group</a>, run through the <a href="/xchat-group-chat-safety">group chat safety checklist</a>, or read the <a href="/zh/xchat-groups" hreflang="zh-CN" lang="zh-CN">XChat 群组中文指南</a>, the <a href="/es/grupos-xchat" hreflang="es" lang="es">guía de grupos de XChat</a>, and the <a href="/pt/grupos-xchat" hreflang="pt-BR" lang="pt-BR">página de grupos xchat</a>.
+        Need help? Read <a href="/how-to-join-xchat-group">how to join an X group link</a>, <a href="/how-to-create-group-link">create your own link</a>, or check the <a href="/xchat-group-chat-safety">group chat safety checklist</a>. Also in <a href="/zh/xchat-groups" hreflang="zh-CN" lang="zh-CN">中文</a>, <a href="/es/grupos-xchat" hreflang="es" lang="es">Español</a>, <a href="/pt/grupos-xchat" hreflang="pt-BR" lang="pt-BR">Português</a>, <a href="/vi/nhom-chat-x" hreflang="vi" lang="vi">Tiếng Việt</a>, <a href="/id/grup-xchat" hreflang="id" lang="id">Bahasa Indonesia</a>, and <a href="/ko/xchat-groups" hreflang="ko" lang="ko">한국어</a>.
       </p>
       <p class="directory-status">
-        <strong>{groups.length} groups listed</strong>
+        <strong>{groups.length} public X group links listed</strong>
         <span aria-hidden="true"> · </span>
         last updated <time datetime={DIRECTORY_LAST_UPDATED}>{DIRECTORY_LAST_UPDATED}</time>
       </p>
       <p class="directory-rules text-secondary">
-        Rules: no NSFW, no follow-for-follow.
+        Rules: real <code>x.com/i/chat/group_join/</code> links only · no NSFW · no follow-for-follow.
       </p>
 
       <div class="search-box">
@@ -67,20 +119,20 @@ const groupsJsonLd = {
         <input
           type="search"
           id="group-search"
-          placeholder="Search groups by name, topic, or keyword..."
-          aria-label="Search groups"
+          placeholder="Search X group links by name, topic, or keyword..."
+          aria-label="Search X group links"
         />
       </div>
 
       <div class="tags-row" role="tablist" aria-label="Filter groups by category">
-        {GROUP_CATEGORIES.map((cat, i) => (
+        {filterCategories.map((cat, i) => (
           <button
             class={`tag ${i === 0 ? 'active' : ''}`}
             role="tab"
             aria-selected={i === 0 ? 'true' : 'false'}
             data-category={cat}
           >
-            {cat}
+            {cat} <span class="tag-count">({cat === 'All' ? groups.length : countGroupsInCategory(cat)})</span>
           </button>
         ))}
       </div>
@@ -126,7 +178,23 @@ const groupsJsonLd = {
                 {group.members > 0 && (
                   <span class="members-count text-muted">{group.members.toLocaleString()} members</span>
                 )}
-                <a href={group.inviteUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer nofollow">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm copy-link-btn"
+                  data-copy-url={group.inviteUrl}
+                  data-group-slug={group.slug}
+                  data-group-category={group.category}
+                >
+                  Copy link
+                </button>
+                <a
+                  href={group.inviteUrl}
+                  class="btn btn-primary btn-sm join-link-btn"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  data-group-slug={group.slug}
+                  data-group-category={group.category}
+                >
                   Join
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -176,14 +244,21 @@ Please confirm by replying within 24h.
   <section class="section-sm browse-categories">
     <div class="container">
       <div class="cat-header">
-        <h2>Browse XChat Groups by Category</h2>
+        <h2>Browse X Group Links by Category</h2>
         <p class="text-secondary">Each category has its own page with groups, examples, and submission guidance.</p>
       </div>
       <div class="cat-grid">
         {GROUP_CATEGORY_META.map((cat) => (
-          <a href={`/groups/${cat.slug}/`} class="cat-card">
+          <a href={`/groups/${cat.slug}`} class="cat-card">
             <span class="cat-icon" aria-hidden="true"><CategoryIcon slug={cat.slug} size={28} /></span>
-            <h3>{cat.label}</h3>
+            <div class="cat-card-head">
+              <h3>{cat.label}</h3>
+              <span class={`cat-count ${countGroupsInCategory(cat.label) > 0 ? 'has-groups' : ''}`}>
+                {countGroupsInCategory(cat.label) > 0
+                  ? `${countGroupsInCategory(cat.label)} ${countGroupsInCategory(cat.label) === 1 ? 'group' : 'groups'}`
+                  : 'Open'}
+              </span>
+            </div>
             <p class="text-secondary">{cat.intro.split('.')[0]}.</p>
           </a>
         ))}
@@ -205,6 +280,20 @@ Please confirm by replying within 24h.
         <p class="text-muted discovery-note">
           Dates are the day someone confirmed the link, not a promise the group is still open. Owners and readers can ask us to re-check or remove a listing.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm groups-faq" id="faq">
+    <div class="container">
+      <h2 class="faq-heading">X Group Links FAQ</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p class="text-secondary" set:html={f.a} />
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -639,6 +728,81 @@ Please confirm by replying within 24h.
       padding: 3rem 1.25rem;
     }
   }
+  .tag-count {
+    opacity: 0.72;
+    font-size: 0.75em;
+    margin-left: 0.2rem;
+  }
+
+  .cat-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .cat-card-head h3 {
+    margin-bottom: 0;
+  }
+
+  .cat-count {
+    font-size: 0.6875rem;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    padding: 0.125rem 0.45rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .cat-count.has-groups {
+    color: var(--accent-light);
+    border-color: rgba(29, 155, 240, 0.3);
+    background: rgba(29, 155, 240, 0.08);
+  }
+
+  .copy-link-btn.copied {
+    border-color: rgba(34, 197, 94, 0.5);
+    color: #4ade80;
+  }
+
+  .groups-faq .faq-heading {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .groups-faq .faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .groups-faq .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    padding: 1rem 1.25rem;
+  }
+
+  .groups-faq .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-primary);
+    list-style: none;
+  }
+
+  .groups-faq .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .groups-faq .faq-item p {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
 </style>
 
 <script>
@@ -689,4 +853,45 @@ Please confirm by replying within 24h.
     searchInput.value = initialQuery;
     updateVisibleGroups();
   }
+  function trackGroupEvent(eventName: string, slug: string, category: string) {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', eventName, {
+        group_slug: slug,
+        group_category: category,
+      });
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-link-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.copyUrl || '';
+      const slug = btn.dataset.groupSlug || '';
+      const category = btn.dataset.groupCategory || '';
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        const original = btn.textContent || 'Copy link';
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        trackGroupEvent('group_copy_link', slug, category);
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      } catch {
+        window.prompt('Copy X group link:', url);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('.join-link-btn').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackGroupEvent(
+        'group_join_click',
+        link.dataset.groupSlug || '',
+        link.dataset.groupCategory || '',
+      );
+    });
+  });
 </script>

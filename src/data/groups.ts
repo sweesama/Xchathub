@@ -100,12 +100,18 @@ export function formatGroupCheckLabel(
     if (locale.startsWith('pt')) return `Fonte conferida em ${group.verifiedAt}`;
     if (locale.startsWith('es')) return `Fuente revisada el ${group.verifiedAt}`;
     if (locale.startsWith('zh')) return `来源核对 ${group.verifiedAt}`;
+    if (locale.startsWith('vi')) return `Nguồn đã kiểm tra ${group.verifiedAt}`;
+    if (locale.startsWith('id')) return `Sumber diperiksa ${group.verifiedAt}`;
+    if (locale.startsWith('ko')) return `출처 확인 ${group.verifiedAt}`;
     return `Source checked ${group.verifiedAt}`;
   }
   const formatted = formatVerifiedOn(group.verifiedAt, locale);
   if (locale.startsWith('pt')) return `Verificado em ${formatted}`;
   if (locale.startsWith('es')) return `Verificado el ${formatted}`;
   if (locale.startsWith('zh')) return `核实于 ${formatted}`;
+  if (locale.startsWith('vi')) return `Đã xác minh ${formatted}`;
+  if (locale.startsWith('id')) return `Terverifikasi ${formatted}`;
+  if (locale.startsWith('ko')) return `${formatted} 확인됨`;
   return `Verified on ${formatted}`;
 }
 
@@ -119,6 +125,9 @@ export const GROUP_DIRECTORY_ALTERNATES = [
   { hreflang: 'pt', href: 'https://xchat.directory/pt/grupos-xchat' },
   { hreflang: 'pt-BR', href: 'https://xchat.directory/pt/grupos-xchat' },
   { hreflang: 'zh-CN', href: 'https://xchat.directory/zh/xchat-groups' },
+  { hreflang: 'vi', href: 'https://xchat.directory/vi/nhom-chat-x' },
+  { hreflang: 'id', href: 'https://xchat.directory/id/grup-xchat' },
+  { hreflang: 'ko', href: 'https://xchat.directory/ko/xchat-groups' },
   { hreflang: 'x-default', href: 'https://xchat.directory/groups' },
 ] as const;
 

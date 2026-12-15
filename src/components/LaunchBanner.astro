@@ -9,6 +9,9 @@ import { XCHAT_CHAT_URL } from '../data/xchat';
 const isZh = Astro.url.pathname === '/zh' || Astro.url.pathname.startsWith('/zh/');
 const isEs = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
 const isPt = Astro.url.pathname === '/pt' || Astro.url.pathname.startsWith('/pt/');
+const isVi = Astro.url.pathname === '/vi' || Astro.url.pathname.startsWith('/vi/');
+const isId = Astro.url.pathname === '/id' || Astro.url.pathname.startsWith('/id/');
+const isKo = Astro.url.pathname === '/ko' || Astro.url.pathname.startsWith('/ko/');
 ---
 
 <div id="launch-banner" class="launch-banner" hidden>
@@ -30,6 +33,21 @@ const isPt = Astro.url.pathname === '/pt' || Astro.url.pathname.startsWith('/pt/
           O chat fica no <strong>app do X</strong> —
           <a href={XCHAT_CHAT_URL} class="banner-cta" target="_blank" rel="noopener noreferrer">abrir chat.x.com</a>
         </>
+      ) : isVi ? (
+        <>
+          Chat nằm trong <strong>ứng dụng X</strong> —
+          <a href={XCHAT_CHAT_URL} class="banner-cta" target="_blank" rel="noopener noreferrer">mở chat.x.com</a>
+        </>
+      ) : isId ? (
+        <>
+          Chat ada di <strong>aplikasi X</strong> —
+          <a href={XCHAT_CHAT_URL} class="banner-cta" target="_blank" rel="noopener noreferrer">buka chat.x.com</a>
+        </>
+      ) : isKo ? (
+        <>
+          채팅은 <strong>X 메인 앱</strong> 안에 있습니다 —
+          <a href={XCHAT_CHAT_URL} class="banner-cta" target="_blank" rel="noopener noreferrer">chat.x.com 열기</a>
+        </>
       ) : (
         <>
           Chat lives in the <strong>X app</strong> —
@@ -37,7 +55,7 @@ const isPt = Astro.url.pathname === '/pt' || Astro.url.pathname.startsWith('/pt/
         </>
       )}
     </span>
-    <button id="launch-banner-close" class="banner-close" aria-label={isEs ? 'Cerrar' : isPt ? 'Fechar' : 'Dismiss'}>
+    <button id="launch-banner-close" class="banner-close" aria-label={isEs ? 'Cerrar' : isPt ? 'Fechar' : isVi ? 'Đóng' : isId ? 'Tutup' : isKo ? '닫기' : 'Dismiss'}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>

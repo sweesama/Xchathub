@@ -15,7 +15,7 @@ import {
   XCHAT_TELEGRAM_CHANNEL_URL,
 } from '../data/xchat';
 
-const dateModified = '2026-04-27';
+const dateModified = '2026-12-15';
 
 /* HowTo schema — 让 Google 把步骤展示成 rich result */
 const howToJsonLd = {
@@ -26,7 +26,7 @@ const howToJsonLd = {
     'Step-by-step guide to join a public XChat group via an invite link, including what to do when the link does not open or your join request is pending.',
   totalTime: 'PT2M',
   tool: [
-    { '@type': 'HowToTool', name: 'XChat app (iOS) or chat.x.com web client' },
+    { '@type': 'HowToTool', name: 'X app (iOS or Android) or chat.x.com web client' },
     { '@type': 'HowToTool', name: 'X account' },
     { '@type': 'HowToTool', name: 'A public XChat group invite link' },
   ],
@@ -40,8 +40,8 @@ const howToJsonLd = {
     {
       '@type': 'HowToStep',
       position: 2,
-      name: 'Open the link on a device with XChat',
-      text: 'Tap the link from your iPhone or iPad with XChat installed. iOS opens the link directly inside XChat. On Android or desktop, open the link inside chat.x.com after signing in to your X account.',
+      name: 'Open the link in the X app or chat.x.com',
+      text: 'Open the link inside the main X app on iOS or Android, or sign in at chat.x.com on any browser and paste the invite URL there.',
     },
     {
       '@type': 'HowToStep',
@@ -115,7 +115,7 @@ const faqs = [
   },
   {
     q: 'Can I join an XChat group from Android?',
-    a: 'Yes — open <a href="/web">chat.x.com</a> in your Android browser, sign in, then paste the invite URL. The native iOS app is not required for joining.',
+    a: 'Yes — open chat inside the main X app on Android, or open <a href="/web">chat.x.com</a> in your mobile browser, sign in, and paste the invite URL.',
   },
   {
     q: 'Do I need an X Premium subscription to join?',
@@ -143,7 +143,7 @@ const faqJsonLd = {
 ---
 
 <Layout
-  title="How to Join an XChat Group: Public Invite Links Explained"
+  title="How to Join an X Group Link (XChat) — 4 Steps & Fixes"
   description="Step-by-step guide to join an XChat group via a public invite link — iOS, Android web, and desktop. Includes troubleshooting for pending and expired links."
   jsonLd={howToJsonLd}
   canonicalPath="/how-to-join-xchat-group"
@@ -151,7 +151,7 @@ const faqJsonLd = {
   ogImageAlt="How to join public XChat groups — directory and tutorial at xchat.directory"
   breadcrumbs={[
     { name: 'Home', url: 'https://xchat.directory/' },
-    { name: 'How to Join an XChat Group', url: 'https://xchat.directory/how-to-join-xchat-group/' },
+    { name: 'How to Join an X Group Link', url: 'https://xchat.directory/how-to-join-xchat-group' },
   ]}
 >
   <article>
@@ -159,9 +159,9 @@ const faqJsonLd = {
     <section class="section hero">
       <div class="container">
         <span class="eyebrow">Tutorial · Updated {dateModified}</span>
-        <h1>How to Join an XChat Group: Public Invite Links Explained</h1>
+        <h1>How to Join an X Group Link (XChat)</h1>
         <p class="lead text-secondary prose-body">
-          Joining an XChat group is a 4-step flow: find a real invite link, open it on a
+          Joining an XChat group is a 4-step flow: find a real X group link, open it in
           the X app or chat.x.com, request to join, and wait for the admin to approve.
           This guide covers the link format and the most common errors people hit.
         </p>

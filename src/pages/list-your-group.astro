@@ -98,8 +98,8 @@ const pageJsonLd = {
   canonicalPath="/list-your-group"
   breadcrumbs={[
     { name: 'Home', url: 'https://xchat.directory/' },
-    { name: 'Groups Directory', url: 'https://xchat.directory/groups/' },
-    { name: 'List Your Group', url: 'https://xchat.directory/list-your-group/' },
+    { name: 'Groups Directory', url: 'https://xchat.directory/groups' },
+    { name: 'List Your Group', url: 'https://xchat.directory/list-your-group' },
   ]}
 >
   <!-- ==================== HEADER ==================== -->
@@ -433,6 +433,12 @@ const pageJsonLd = {
             'success',
             '✓ Thanks! Your submission was sent to our review queue. We typically respond within 24 hours via your X handle or email.',
           );
+          const w = window as Window & { gtag?: (...args: unknown[]) => void };
+          if (typeof w.gtag === 'function') {
+            w.gtag('event', 'group_submit_success', {
+              group_category: payload.category || 'unknown',
+            });
+          }
           form.reset();
         } else {
           const msg = (data && data.error) || 'Submission failed. Please try again or message us on Telegram.';

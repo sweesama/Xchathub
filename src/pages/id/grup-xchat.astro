@@ -1,0 +1,303 @@
+---
+/**
+ * id/grup-xchat.astro — Grup X & XChat dalam Bahasa Indonesia
+ *
+ * SEO: Google AI Overview & GSC mulai menampilkan kueri "grup x" / "x groups".
+ * Halaman ini menjawab permintaan dalam Bahasa Indonesia dengan data asli dari src/data/groups.ts.
+ */
+import Layout from '../../layouts/Layout.astro';
+import { XCHAT_CHAT_URL, XCHAT_GROUP_LIMIT, XCHAT_STANDALONE_APP_REMOVED_ON } from '../../data/xchat';
+import { GROUP_CATEGORY_META } from '../../data/groupCategoryMeta';
+import {
+  DIRECTORY_LAST_UPDATED,
+  GROUP_DIRECTORY_ALTERNATES,
+  SORTED_GROUP_DIRECTORY,
+  formatGroupCheckLabel,
+  formatVerifiedOn,
+} from '../../data/groups';
+
+const groups = SORTED_GROUP_DIRECTORY;
+const listedCount = groups.length;
+const dateModified = '2026-12-15';
+const updatedLabel = formatVerifiedOn(DIRECTORY_LAST_UPDATED, 'id-ID');
+
+const CATEGORY_ID: Record<string, string> = {
+  Crypto: 'Kripto',
+  Tech: 'Teknologi',
+  AI: 'AI',
+  News: 'Berita',
+  Sports: 'Olahraga',
+  Gaming: 'Game',
+  Business: 'Bisnis',
+  Entertainment: 'Hiburan',
+  Education: 'Edukasi',
+  Local: 'Lokal',
+  Other: 'Lainnya',
+};
+
+const categoryByLabel = new Map(GROUP_CATEGORY_META.map((category) => [category.label, category]));
+
+const faqs = [
+  {
+    q: 'Di mana mencari link grup X (XChat)?',
+    a: `X tidak memiliki fitur pencarian grup chat bawaan di dalam aplikasi. Link grup X publik yang berawalan <code>https://x.com/i/chat/group_join/</code> dikumpulkan di halaman ini dan di <a href="/groups">direktori bahasa Inggris</a>. Saat ini ada ${listedCount} grup yang terdaftar.`,
+  },
+  {
+    q: 'Apakah link grup X di sini asli?',
+    a: 'Ya. Setiap entri diperiksa secara manual. Label “Terverifikasi” berarti tautan dibuka langsung di XChat pada tanggal tersebut. Label “Sumber diperiksa” berarti sumber publik dan format tautan telah dicek (bukan jaminan grup masih terbuka). Kami menolak grup NSFW dan follow-for-follow.',
+  },
+  {
+    q: 'Apakah perlu X Premium untuk gabung grup X?',
+    a: 'Tidak. Fitur chat di X gratis dan kamu cukup memakai akun X biasa untuk meminta bergabung ke grup publik.',
+  },
+  {
+    q: 'Berapa batas maksimal anggota grup X?',
+    a: `Saat diluncurkan, batas grup XChat adalah ${XCHAT_GROUP_LIMIT} anggota dengan rencana perluasan ke 500–1.000 orang. Jika grup penuh atau permintaan menunggu lebih dari 48 jam, coba grup lain dengan topik serupa.`,
+  },
+  {
+    q: 'Bagaimana cara mendaftarkan grup X saya?',
+    a: 'Aktifkan tautan undangan publik mengikuti <a href="/how-to-create-group-link">panduan membuat link grup</a>, lalu kirim gratis melalui halaman <a href="/list-your-group">kirim grup</a>.',
+  },
+];
+
+const pageDescription =
+  'Temukan link grup X (x.com/i/chat/group_join/) dan grup chat XChat publik. Panduan gabung lewat aplikasi X atau chat.x.com, serta cara kirim grup gratis.';
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Grup X & XChat — Link Grup Publik',
+  description: pageDescription,
+  inLanguage: 'id',
+  dateModified,
+  url: 'https://xchat.directory/id/grup-xchat',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: listedCount,
+    itemListElement: groups.map((group, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: group.name,
+      url: group.inviteUrl,
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'id',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a.replace(/<[^>]+>/g, '') },
+  })),
+};
+---
+
+<Layout
+  title="Grup X & XChat — Link Grup Publik dan Cara Bergabung"
+  description={pageDescription}
+  jsonLd={[collectionJsonLd, faqJsonLd]}
+  canonicalPath="/id/grup-xchat"
+  ogImage="/og-groups.png"
+  ogImageAlt="Link grup X dan grup chat XChat publik — xchat.directory"
+  lang="id"
+  alternates={[...GROUP_DIRECTORY_ALTERNATES]}
+  breadcrumbs={[
+    { name: 'Home', url: 'https://xchat.directory/' },
+    { name: 'Grup X', url: 'https://xchat.directory/id/grup-xchat' },
+  ]}
+>
+  <article>
+    <section class="section hero">
+      <div class="container">
+        <span class="eyebrow">Bahasa Indonesia · Diperbarui {updatedLabel}</span>
+        <h1>Grup X &amp; Link Grup XChat Publik</h1>
+        <p class="lead text-secondary prose-body">
+          Mencari <strong>link grup X</strong> untuk bergabung? X belum menyediakan kolom pencarian grup publik.
+          Halaman ini memuat {listedCount} tautan undangan publik (<code>x.com/i/chat/group_join/</code>) yang dicek manual.
+          Kamu juga bisa mencari berdasarkan kategori di <a href="/groups">direktori bahasa Inggris</a>.
+        </p>
+        <div class="cta-buttons">
+          <a href="#daftar-grup" class="btn btn-primary btn-lg">Lihat {listedCount} grup terdaftar</a>
+          <a href={XCHAT_CHAT_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Buka chat.x.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="daftar-grup">
+      <div class="container">
+        <h2 class="section-title">Daftar link grup X</h2>
+        <p class="section-intro text-secondary prose-body">
+          Nama, deskripsi, dan tautan diambil langsung dari data direktori. Aturan: tanpa NSFW dan tanpa follow-for-follow.
+        </p>
+        <div class="group-list">
+          {groups.map((group) => {
+            const category = categoryByLabel.get(group.category);
+            const categoryLabel = CATEGORY_ID[group.category] ?? group.category;
+            return (
+              <article class="group-card">
+                <h3>{group.name}</h3>
+                <p class="group-meta text-muted">
+                  {category ? (
+                    <a href={`/groups/${category.slug}`}>{categoryLabel}</a>
+                  ) : (
+                    <span>{categoryLabel}</span>
+                  )}
+                  <span aria-hidden="true">·</span>
+                  <time datetime={group.verifiedAt}>{formatGroupCheckLabel(group, 'id')}</time>
+                </p>
+                <p class="group-desc text-secondary">{group.description}</p>
+                <div class="card-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm copy-link-btn"
+                    data-copy-url={group.inviteUrl}
+                    data-group-slug={group.slug}
+                    data-group-category={group.category}
+                  >
+                    Salin link
+                  </button>
+                  <a
+                    href={group.inviteUrl}
+                    class="btn btn-primary btn-sm join-link-btn"
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    data-group-slug={group.slug}
+                    data-group-category={group.category}
+                  >
+                    Gabung →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="tldr-card">
+          <h2>Cara bergabung ke grup X (4 langkah)</h2>
+          <ol>
+            <li>Pastikan tautan dimulai dengan <code>https://x.com/i/chat/group_join/</code>.</li>
+            <li>Buka di <strong>aplikasi utama X</strong> (Android / iPhone) atau tempel tautannya di <a href="/web">chat.x.com</a> lewat browser. Aplikasi X Chat terpisah sudah dihapus dari App Store dan Google Play sekitar {XCHAT_STANDALONE_APP_REMOVED_ON} — jangan unduh APK tidak resmi.</li>
+            <li>Ketuk <strong>Request to Join</strong> setelah memeriksa nama grup dan admin.</li>
+            <li>Tunggu persetujuan admin. Setelah disetujui, obrolan grup muncul otomatis di kotak masuk.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="callout callout-warning">
+          <strong>Peringatan keamanan:</strong> Link grup X asli tidak memakai pemendek URL dan tidak pernah meminta kata sandi akun X atau kode 2FA. Baca <a href="/xchat-group-chat-safety">panduan keamanan grup</a> sebelum bergabung.
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Pertanyaan umum (FAQ)</h2>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.q}</summary>
+              <p class="text-secondary" set:html={faq.a} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section related-section">
+      <div class="container">
+        <h2 class="section-title">Selanjutnya</h2>
+        <div class="related-grid">
+          <a href="/groups" class="related-card" hreflang="en"><h3>Direktori Bahasa Inggris →</h3><p class="text-secondary">Cari dan filter semua grup berdasarkan topik.</p></a>
+          <a href="/how-to-join-xchat-group" class="related-card"><h3>Panduan Gabung →</h3><p class="text-secondary">Solusi jika tautan gagal dibuka atau tertahan pending.</p></a>
+          <a href="/list-your-group" class="related-card"><h3>Kirim Grup Kamu →</h3><p class="text-secondary">Gratis, ditinjau manual sebelum terbit.</p></a>
+          <a href="/vi/nhom-chat-x" class="related-card" hreflang="vi" lang="vi"><h3>Nhóm Chat X (Tiếng Việt) →</h3><p class="text-secondary">Danh sách link nhóm XChat bằng tiếng Việt.</p></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  function trackGroupEvent(eventName: string, slug: string, category: string) {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', eventName, { group_slug: slug, group_category: category, page_lang: 'id' });
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-link-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.copyUrl || '';
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        const original = btn.textContent || 'Salin link';
+        btn.textContent = 'Tersalin!';
+        btn.classList.add('copied');
+        trackGroupEvent('group_copy_link', btn.dataset.groupSlug || '', btn.dataset.groupCategory || '');
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      } catch {
+        window.prompt('Salin link grup X:', url);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('.join-link-btn').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackGroupEvent('group_join_click', link.dataset.groupSlug || '', link.dataset.groupCategory || '');
+    });
+  });
+</script>
+
+<style>
+  .hero { text-align: center; padding-top: 4rem; padding-bottom: 2rem; }
+  .eyebrow {
+    display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent-light); margin-bottom: 1rem;
+    padding: 0.3125rem 0.875rem; border: 1px solid rgba(29, 155, 240, 0.25);
+    border-radius: var(--radius-full); background: rgba(29, 155, 240, 0.05);
+  }
+  .hero h1 { max-width: 820px; margin: 0 auto 1.25rem; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+  .lead, .section-intro { font-size: 1.0625rem; max-width: 720px; margin: 0 auto 1.5rem; }
+  .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.875rem; }
+  .section-title { text-align: center; margin-bottom: 1rem; }
+  .group-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  .group-card { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--bg-card); }
+  .group-card h3 { font-size: 1.125rem; margin-bottom: 0.375rem; }
+  .group-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.875rem; margin-bottom: 0.75rem; }
+  .group-meta a { color: var(--accent-light); }
+  .group-desc { margin-bottom: 1rem; line-height: 1.7; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+  .copy-link-btn.copied { border-color: rgba(34, 197, 94, 0.5); color: #4ade80; }
+  .tldr-card { max-width: 760px; margin: 0 auto; padding: 1.75rem 2rem; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--bg-card); }
+  .tldr-card h2 { margin-bottom: 1rem; font-size: 1.25rem; }
+  .tldr-card ol { margin: 0; padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.85; }
+  .tldr-card li + li { margin-top: 0.375rem; }
+  .tldr-card code, .hero code { background: rgba(29, 155, 240, 0.08); color: var(--accent-light); padding: 0.1em 0.4em; border-radius: 0.25rem; font-size: 0.875em; }
+  .callout { max-width: 760px; margin: 0 auto; padding: 1rem 1.25rem; border-radius: var(--radius-lg); border: 1px solid; line-height: 1.65; }
+  .callout-warning { background: rgba(245, 197, 24, 0.06); border-color: rgba(245, 197, 24, 0.25); color: #f5c518; }
+  .callout-warning a { color: inherit; text-decoration: underline; }
+  .faq-section { border-top: 1px solid var(--border); }
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .faq-item summary { cursor: pointer; font-weight: 600; }
+  .faq-item p { margin-top: 0.75rem; line-height: 1.7; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .related-card { display: block; padding: 1.25rem 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+  .related-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .related-card h3 { color: var(--text-primary); font-size: 1rem; margin-bottom: 0.5rem; }
+  .related-card p { font-size: 0.875rem; margin: 0; }
+</style>

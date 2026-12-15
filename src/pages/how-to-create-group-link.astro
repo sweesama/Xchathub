@@ -27,7 +27,7 @@ const howToJsonLd = {
   description: 'Step-by-step guide to create a group chat in XChat and generate a public invite link to share with anyone on X.',
   totalTime: 'PT3M',
   tool: [
-    { '@type': 'HowToTool', name: 'XChat app (iOS)' },
+    { '@type': 'HowToTool', name: 'X app (iOS or Android) or chat.x.com' },
     { '@type': 'HowToTool', name: 'X account' },
   ],
   step: [
@@ -35,7 +35,7 @@ const howToJsonLd = {
       '@type': 'HowToStep',
       position: 1,
       name: 'Open XChat and start a new group',
-      text: 'Launch the XChat app on your iPhone or iPad. Tap the compose button (top-right pencil icon), then tap "Create a group" in the New Message dialog.',
+      text: 'Open chat inside the main X app (iOS or Android) or sign in at chat.x.com. Tap the compose button (top-right pencil icon), then tap "Create a group" in the New Message dialog.',
     },
     {
       '@type': 'HowToStep',
@@ -149,7 +149,7 @@ const combinedJsonLd = [howToJsonLd, faqJsonLd];
 ---
 
 <Layout
-  title="How to Create an XChat Group Invite Link — 6 Steps"
+  title="How to Create an X Group Link (XChat) — 6 Steps"
   description="Step-by-step guide to create an XChat group and generate a public invite link to share. Includes member limits, approval flow, and FAQs."
   jsonLd={combinedJsonLd}
   canonicalPath="/how-to-create-group-link"
@@ -157,7 +157,7 @@ const combinedJsonLd = [howToJsonLd, faqJsonLd];
   ogImageAlt="How to create an XChat group invite link — 6-step guide on xchat.directory"
   breadcrumbs={[
     { name: 'Home', url: 'https://xchat.directory/' },
-    { name: 'How to Create Group Link', url: 'https://xchat.directory/how-to-create-group-link/' },
+    { name: 'How to Create an X Group Link', url: 'https://xchat.directory/how-to-create-group-link' },
   ]}
 >
   <!-- ==================== HERO ==================== -->
