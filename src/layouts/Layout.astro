@@ -149,7 +149,7 @@ const orgSchema = {
   <script is:inline type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-3J5D4C9DPK"></script>
   <script is:inline type="text/partytown">
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    window.gtag = function gtag(){window.dataLayer.push(arguments);};
     gtag('js', new Date());
 
     // Google Consent Mode v2：默认按 cookie banner 偏好决定 analytics_storage
