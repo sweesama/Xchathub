@@ -63,3 +63,6 @@ src/data/_lastmod.json
 
 # Discovery output (auto-generated, review then delete)
 discovered-groups.json
+
+# GemLatch MCP local recovery snapshots (never commit)
+.mcp-trash/
